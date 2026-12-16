@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physics.measurement.si-units",
+  "title": "SI Units",
+  "domain": "physics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "math.algebra.linear-equations"
+  ],
+  "learning_objectives": [
+    "State all seven exact SI defining constants and explain how the seven SI base units (s, m, kg, A, K, mol, cd) are deduced without physical artifacts.",
+    "Construct coherent derived SI units as algebraic power products of base units and apply all 24 decimal SI prefixes from quecto (10^-30) to quetta (10^30).",
+    "Verify dimensional homogeneity of physical equations using ISQ base dimensions (L, M, T, I, Theta, N, J) and derive scaling laws via dimensional analysis.",
+    "Execute exact quantity-calculus unit conversions and adhere to BIPM/NIST typographic conventions for quantity and unit symbols."
+  ],
+  "assumptions": [
+    "Follows the BIPM SI Brochure 9th edition (Version 4.01, June 2026) and ISO 80000-1:2022 International System of Quantities (ISQ).",
+    "All seven defining constants are exact by international convention with zero uncertainty.",
+    "Plane angle (radian) and solid angle (steradian) are coherent derived units with dimension 1.",
+    "Relativistic gravitational proper-time shifts (BIPM Sec. 2.3.6) are negligible in introductory laboratory frames."
+  ],
+  "equations": [
+    {
+      "latex": "Q = \\{Q\\}\\,[Q], \\quad \\dim Q = \\mathsf{L}^{\\alpha}\\mathsf{M}^{\\beta}\\mathsf{T}^{\\gamma}\\mathsf {I}^{\\delta}\\mathsf{\\Theta}^{\\epsilon}\\mathsf{N}^{\\zeta}\\mathsf {J}^{\\eta}",
+      "symbols": [
+        {
+          "symbol": "Q",
+          "meaning": "physical quantity value",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\{Q\\}",
+          "meaning": "dimensionless numerical value of quantity Q",
+          "unit": "1"
+        },
+        {
+          "symbol": "[Q]",
+          "meaning": "unit of measurement for quantity Q",
+          "unit": "1"
+        },
+        {
+          "symbol": "\\dim Q",
+          "meaning": "ISQ dimensional product of base dimensions",
+          "unit": "1"
+        }
+      ]
+    },
+    {
+      "latex": "1\\,\\text{m} = \\frac{9\\,192\\,631\\,770}{299\\,792\\,458}\\frac{c}{\\Delta\\nu_{\\t ext{Cs}}}, \\quad 1\\,\\text{kg} = \\frac{(299\\,792\\,458)^2}{(6.626\\,070\\,15\\times 10^{-34})(9\\,192\\,631\\,770)}\\frac{h\\,\\Delta\\nu_{\\text{Cs}}}{c^ 2}",
+      "symbols": [
+        {
+          "symbol": "\\Delta\\nu_{\\text{Cs}}",
+          "meaning": "caesium-133 ground-state hyperfine transition frequency (9 192 631 770 Hz exact)",
+          "unit": "Hz"
+        },
+        {
+          "symbol": "c",
+          "meaning": "speed of light in vacuum (299 792 458 m/s exact)",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "h",
+          "meaning": "Planck constant (6.626 070 15e-34 J s exact)",
+          "unit": "J s"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "bipm2026sibrochure",
+    "cgpm2022res3",
+    "newell2019nist330",
+    "thompson2008nist811",
+    "mohr2025codata2022",
+    "iso80000_1_2022",
+    "moebs2016univphys1",
+    "uu2_1981_metrologi"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Covers SI definitions, dimensional analysis, and exact conversions; Type A/B measurement uncertainty propagation (GUM/NIST TN 1297) is deferred to future statistics/experimental modules."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

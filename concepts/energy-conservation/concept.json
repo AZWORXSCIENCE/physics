@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physics.mechanics.energy-conservation",
+  "title": "Conservation of Energy",
+  "domain": "physics",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.mechanics.newtons-second-law",
+    "math.geometry.vectors-2d",
+    "math.calculus.derivative-intro"
+  ],
+  "learning_objectives": [
+    "Define mechanical work W = int F . dr, translational kinetic energy K = (1/2) m v^2, and derive the work-energy theorem W_net = Delta K from Newton's Second Law.",
+    "Distinguish conservative forces (path-independent work, F_x = -dU/dx) from non-conservative dissipative forces such as kinetic friction.",
+    "Apply conservation of mechanical energy (E = K + U = const when W_nc = 0) and generalized work-energy accounting (Delta K + Delta U = W_nc) to gravitational and Hookean spring systems.",
+    "Select clear system boundaries and reject classically forbidden states (K < 0)."
+  ],
+  "assumptions": [
+    "Non-relativistic regime (||v|| << c) using classical kinetic energy K = (1/2) m v^2.",
+    "Uniform near-surface gravitational field U_g = m g y (valid for height changes << Earth radius R_E).",
+    "Ideal linear Hookean springs U_s = (1/2) k (Delta x)^2 within elastic limits (k >= 0).",
+    "Mechanical energy E = K + U is strictly conserved only for closed systems with zero non-conservative work (W_nc = 0); total energy including thermal/internal energy is conserved universally."
+  ],
+  "equations": [
+    {
+      "latex": "W_{\\text{net}} = \\int \\mathbf{F}_{\\text{net}} \\cdot d\\mathbf{r} = \\Delta K = \\frac{1}{2} m v_f^2 - \\frac{1}{2} m v_i^2",
+      "symbols": [
+        {
+          "symbol": "W_{\\text{net}}",
+          "meaning": "net work done on the particle",
+          "unit": "J"
+        },
+        {
+          "symbol": "K",
+          "meaning": "translational kinetic energy",
+          "unit": "J"
+        },
+        {
+          "symbol": "m",
+          "meaning": "particle mass (> 0)",
+          "unit": "kg"
+        },
+        {
+          "symbol": "v_i, v_f",
+          "meaning": "initial and final speeds",
+          "unit": "m s^-1"
+        }
+      ]
+    },
+    {
+      "latex": "F_x = -\\frac{dU}{dx}, \\quad E = K + U_g + U_s = \\frac{1}{2}mv^2 + mgy + \\frac{1}{2}k(\\Delta x)^2, \\quad \\Delta E = W_{\\text{nc}}",
+      "symbols": [
+        {
+          "symbol": "U_g, U_s",
+          "meaning": "gravitational and elastic spring potential energies",
+          "unit": "J"
+        },
+        {
+          "symbol": "k",
+          "meaning": "Hookean spring stiffness constant",
+          "unit": "N m^-1"
+        },
+        {
+          "symbol": "W_{\\text{nc}}",
+          "meaning": "work done by non-conservative forces",
+          "unit": "J"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "moebs2016univphys1",
+    "kleppner2014mech",
+    "taylor2005cm",
+    "feynman2013flp1",
+    "noether1918invariante",
+    "mitocw801sc",
+    "lindsey2009energy"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Covers translational mechanical energy and dissipative work accounting; rotational kinetic energy, thermodynamic heat transfer Q, and relativistic E = gamma m c^2 are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

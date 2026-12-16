@@ -1,0 +1,519 @@
+{
+  "schema_version": "0.1.0",
+  "scope": "physics only",
+  "research_source": "Gemini Mission 05 research, owner-provided PDF, 2026-12-16",
+  "sources": [
+    {
+      "key": "bipm2026sibrochure",
+      "author_or_institution": "Bureau International des Poids et Mesures (BIPM)",
+      "title": "Le Systeme international d'unites / The International System of Units (SI Brochure)",
+      "year_or_edition": "9th edition (2019), Version 4.01 (June 2026)",
+      "identifier": "DOI: 10.59161/AUEZ1291; ISBN: 978-92-822-2272-0",
+      "url": "https://www.bipm.org/en/publications/si-brochure",
+      "locators": "Sections 1.1, 2.2, 2.3.1, 2.3.3, 2.3.4 (Table 4), 3, 5.4; Version 3.01 (2024) angle clarifications; Version 4.01 (2026) non-SI unit revisions",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "CC BY 4.0",
+      "research_reported_claims": [
+        "Seven exact SI defining constants",
+        "Deduced definitions of 7 SI base units",
+        "22 coherent derived units with special names",
+        "Radian/steradian coherent unit 1 treatment",
+        "Quantity calculus and formatting conventions"
+      ],
+      "engineering_check": {
+        "status": "section_or_locator_excerpt_inspected",
+        "checked_on": "2026-12-16",
+        "locators": [
+          "https://www.bipm.org/en/publications/si-brochure",
+          "https://www.bipm.org/en/measurement-units/si-prefixes"
+        ],
+        "scope": "Selected primary/educational locator excerpts checked; full claim and rights review pending."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "cgpm2022res3",
+      "author_or_institution": "27th General Conference on Weights and Measures (CGPM)",
+      "title": "Resolution 3 of the 27th CGPM: On the Extension of the Range of SI Prefixes",
+      "year_or_edition": "2022 (adopted 18 November 2022)",
+      "identifier": "DOI: 10.59161/CGPM2022RES3E",
+      "url": "https://www.bipm.org/en/cgpm-2022/resolution-3",
+      "locators": "Resolution 3 prefix table (ronna, quetta, ronto, quecto)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "BIPM/CGPM official publication (direct HTML page blocked on full fetch; prefix table verified via BIPM metadata and incorporated in CC BY 4.0 SI Brochure v2.01+)",
+      "research_reported_claims": [
+        "Extension from 20 to 24 SI prefixes covering 10^-30 to 10^30 (R, Q, r, q)"
+      ],
+      "engineering_check": {
+        "status": "section_or_locator_excerpt_inspected",
+        "checked_on": "2026-12-16",
+        "locators": [
+          "https://www.bipm.org/en/measurement-units/si-prefixes"
+        ],
+        "scope": "Selected primary/educational locator excerpts checked; full claim and rights review pending."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "newell2019nist330",
+      "author_or_institution": "David B. Newell and Eite Tiesinga (eds.), NIST",
+      "title": "The International System of Units (SI) — NIST Special Publication 330, 2019 Edition",
+      "year_or_edition": "2019 (August 2019)",
+      "identifier": "DOI: 10.6028/NIST.SP.330-2019",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.330-2019.pdf",
+      "locators": "Sections 2.2-2.3, Table 1, Table 4",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "Free U.S. government distribution drafted with BIPM copyright permission (retain upstream notice)",
+      "research_reported_claims": [
+        "Exact numerical values of all 7 defining  constants",
+        "U.S. English metrological terminology and SI base unit definitions"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "thompson2008nist811",
+      "author_or_institution": "Ambler Thompson and Barry N. Taylor, NIST",
+      "title": "Guide for the Use of the International System of Units (SI) — NIST Special Publication 811, 2008 Edition",
+      "year_or_edition": "2008 (March 2008; 2nd printing Nov 2008)",
+      "identifier": "DOI: 10.6028/NIST.SP.811e2008",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+      "locators": "Manuscript checklist, unit conversion tables, quantity calculus formatting",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "U.S. Government work (NIST public distribution; verify non-U.S. copyright status)",
+      "research_reported_claims": [
+        "SI style conventions",
+        "Exact conversion factors and digit-grouping rules"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "mohr2025codata2022",
+      "author_or_institution": "Peter J. Mohr, David B. Newell, Barry N. Taylor, and Eite Tiesinga",
+      "title": "CODATA Recommended Values of the Fundamental Physical Constants: 2022",
+      "year_or_edition": "2025 (Reviews of Modern Physics, Vol. 97, No. 2, 025002)",
+      "identifier": "DOI: 10.1103/RevModPhys.97.025002",
+      "url": "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf",
+      "locators": "Section I, CODATA 2022 adjustment tables; NIST SRD 121 (updated May 2024)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "Copyrighted journal article (APS / U.S. Gov authors); NIST SRD 121 publicly accessible",
+      "research_reported_claims": [
+        "CODATA 2022 self-consistent physical constants; note: conventional standard gravity g_n = 9.80665 m/s^2 (3rd CGPM 1901) was cross-checked via secondary metrology summaries pending direct NIST SRD 121 constant-page inspection"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "iso80000_1_2022",
+      "author_or_institution": "International Organization for Standardization (ISO)",
+      "title": "ISO 80000-1:2022 — Quantities and units — Part 1:  General",
+      "year_or_edition": "2nd edition (6 December 2022)",
+      "identifier": "ISO 80000-1:2022",
+      "url": "https://webstore.iec.ch/en/publication/60064",
+      "locators": "Clauses 4-6 (ISQ base quantities, dimensional products dim Q, coherent systems)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (ISO proprietary standard; verified from official preview and ANSI summary)",
+      "research_reported_claims": [
+        "International System of Quantities (ISQ) 7 base dimensions L, M, T, I, Theta, N, J",
+        "Dimensional product notation and coherence definition"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "dlmf2026",
+      "author_or_institution": "F. W. J. Olver, A. B. Olde Daalhuis, D. W. Lozier, B. I. Schneider et al. (eds.), NIST",
+      "title": "NIST Digital Library of Mathematical Functions (DLMF)",
+      "year_or_edition": "Release 1.2.6 (2026-03-15) / Release 1.2.8 (2026-09-15)",
+      "identifier": "NIST DLMF §19.2(ii), Eq. 19.2.8",
+      "url": "https://dlmf.nist.gov/",
+      "locators": "Chapter 19, Section 19.2(ii), Equation 19.2.8 (complete elliptic integral of the first kind K(k))",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "NIST public reference (subject to NIST copyright/terms notice)",
+      "research_reported_claims": [
+        "Definition and modulus conventions of complete elliptic integral of the first kind K(k) for exact nonlinear pendulum period"
+      ],
+      "engineering_check": {
+        "status": "section_or_locator_excerpt_inspected",
+        "checked_on": "2026-12-16",
+        "locators": [
+          "https://dlmf.nist.gov/19.8"
+        ],
+        "scope": "Selected primary/educational locator excerpts checked; full claim and rights review pending."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "moebs2016univphys1",
+      "author_or_institution": "William Moebs, Samuel J. Ling, and Jeff Sanny (OpenStax, Rice University)",
+      "title": "University Physics Volume 1",
+      "year_or_edition": "1st edition (19 September 2016; web updates through July 2025)",
+      "identifier": "ISBN-13: 978-1-947172-20-3 (PDF); 978-1-938168-27-7 (print)",
+      "url": "https://openstax.org/details/books/university-physics-volume-1",
+      "locators": "Sections 1.2-1.4, Ch. 2, 3.1-3.6 (Eqs. 3.10, 3.13), 5.1-5.3, 7.1-7.3 (Eq. 7.9), 8.1-8.3 (Eqs. 8.8-8.11), 15.1-15.4",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "CC BY 4.0 (2016-2018 PDF editions) / CC BY-NC-SA (current web portal notice; treat conservatively, zero verbatim reuse)",
+      "research_reported_claims": [
+        "SI standards and dimensional analysis",
+        "1D/2D kinematics under constant acceleration",
+        "Newton's three laws and free-body diagrams",
+        "Work-energy theorem, conservative forces F = -dU/dx, mechanical energy conservation",
+        "Simple harmonic motion and pendulums"
+      ],
+      "engineering_check": {
+        "status": "section_or_locator_excerpt_inspected",
+        "checked_on": "2026-12-16",
+        "locators": [
+          "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law",
+          "https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem",
+          "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums"
+        ],
+        "scope": "Selected primary/educational locator excerpts checked; full claim and rights review pending."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "newton1999principia",
+      "author_or_institution": "Isaac Newton (trans. I. Bernard Cohen  and Anne Whitman, assisted by Julia Budenz)",
+      "title": "The Principia: Mathematical Principles of Natural Philosophy",
+      "year_or_edition": "1999 translation of 3rd Latin edition (1726; 1st ed. 1687), University of California Press",
+      "identifier": "ISBN-13: 978-0-520-08817-7 (paperback); 978-0-520-08816-0 (cloth)",
+      "url": "https://www.ucpress.edu/books/the-principia-the-authoritative-translation-and-guide/paper",
+      "locators": "Definitions and Axioms, or the Laws of Motion (Laws I, II, III)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (1999 translation; 1687/1726 Latin originals Public Domain)",
+      "research_reported_claims": [
+        "Original formulation of inertia, momentum change proportional to impressed force, and mutual action-reaction"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "huygens1986horologium",
+      "author_or_institution": "Christiaan Huygens (trans. Richard J. Blackwell)",
+      "title": "Horologium Oscillatorium (The Pendulum Clock, or Geometrical Demonstrations Concerning the Motion of Pendula as Applied to Clocks)",
+      "year_or_edition": "1986 translation (1st ed., Iowa State University Press; orig. Latin 1673)",
+      "identifier": "ISBN-13: 978-0-8138-0933-5",
+      "url": "https://catalog.lindahall.org/discovery/fulldisplay/alma99354293405961/01LINDAHALL_INST:LHL",
+      "locators": "Geometrical demonstrations concerning circular vs. cycloidal pendulum motion",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (1986 translation; 1673 original Public Domain)",
+      "research_reported_claims": [
+        "Historical proof that circular pendulum is only approximately isochronous for small arcs and derivation of T = 2 pi sqrt(L/g)"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "noether1918invariante",
+      "author_or_institution": "Emmy Noether (English trans. M. A. Tavel, 1971)",
+      "title": "Invariante Variationsprobleme / Invariant Variation Problems",
+      "year_or_edition": "1918 (Nachr. Ges. Wiss. Goettingen, pp. 235-257); trans. 1971 (Transport Theory and Statistical Physics, 1(3),  pp. 186-207)",
+      "identifier": "DOI: 10.1080/00411457108231446",
+      "url": "https://doi.org/10.1080/00411457108231446",
+      "locators": "Theorem I (continuous symmetries yield conservation laws)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "Copyrighted translation (1971 Taylor & Francis)",
+      "research_reported_claims": [
+        "Theoretical foundation linking time-translation symmetry of the action to energy conservation"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "kleppner2014mech",
+      "author_or_institution": "Daniel Kleppner and Robert J. Kolenkow",
+      "title": "An Introduction to Mechanics",
+      "year_or_edition": "2nd edition (2014), Cambridge University Press",
+      "identifier": "ISBN-13: 978-0-521-19811-0",
+      "url": "https://www.cambridge.org/9780521198110",
+      "locators": "Ch. 1 (Vectors & Kinematics), Ch. 2 (Newton's Laws), Ch. 4-5 (Work, Energy & Conservative Forces), Ch. 10 (Harmonic Oscillator)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved",
+      "research_reported_claims": [
+        "Rigorous vector kinematics",
+        "Inertial frames and operational mass/force definitions",
+        "Work-energy theorem in 3D and harmonic oscillation"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "taylor2005cm",
+      "author_or_institution": "John R. Taylor",
+      "title": "Classical Mechanics",
+      "year_or_edition": "1st edition (2005), University Science Books",
+      "identifier": "ISBN-13: 978-1-891389-22-1",
+      "url": "https://openlibrary.org/books/OL8716638M/Classical_Mechanics",
+      "locators": "Ch. 1 (Newton's Laws), Ch. 4 (Energy), Ch. 5 (Oscillations)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved",
+      "research_reported_claims": [
+        "Inertial frame criteria",
+        "Conservative force gradient conditions",
+        "Small-angle linearization vs. nonlinear oscillations"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "feynman2013flp1",
+      "author_or_institution": "Richard P. Feynman, Robert Leighton, and Matthew Sands",
+      "title": "The Feynman Lectures on Physics, Vol. I: Mainly Mechanics, Radiation, and Heat",
+      "year_or_edition": "New Millennium Online Edition (1963, 2006, 2013), California Institute of Technology",
+      "identifier": "Caltech Online Edition Vol. I",
+      "url": "https://www.feynmanlectures.caltech.edu/",
+      "locators": "Chapters 4 (Conservation of Energy), 6 (Probability), 8 (Motion), 9 (Newton's Laws of Dynamics), 11 (Vectors), 13-14 (Work & Potential Energy), 21 (Harmonic Oscillator)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (free online reading only)",
+      "research_reported_claims": [
+        "Conceptual framing of conservation of energy as an invariant accounting law",
+        "Newtonian dynamics and vector invariance"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "nelson1986pendulum",
+      "author_or_institution": "R. A. Nelson and M. G. Olsson",
+      "title": "The Pendulum—Rich Physics from a Simple System",
+      "year_or_edition": "1986 (American Journal of Physics, Vol. 54, No. 2, pp. 112-121)",
+      "identifier": "DOI: 10.1119/1.14703",
+      "url": "https://doi.org/10.1119/1.14703",
+      "locators": "Exact elliptic integral period expansion, finite-amplitude and real-pendulum corrections",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (AAPT)",
+      "research_reported_claims": [
+        "Large-angle power series expansion T/T_0 = 1 + (1/16)theta_0^2 + (11/3072)theta_0^4 + ...",
+        "Physical departures from the idealized simple pendulum"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "mitocw801sc",
+      "author_or_institution": "Deepto Chakrabarty, Peter Dourmashkin, Michelle Tomasik, Anna Frebel, and Vladan Vuletic (MIT OpenCourseWare)",
+      "title": "8.01SC Classical Mechanics",
+      "year_or_edition": "Fall 2016",
+      "identifier": "MIT OCW 8.01SC",
+      "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "locators": "Lessons 0 (Vectors), 1-3 (1D/2D Kinematics), 4-7 (Newton's Laws), 20-25 (Work, Potential Energy & Conservation)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "MIT OCW Creative Commons BY-NC-SA 4.0 (verify  course page footer during L1 inspection)",
+      "research_reported_claims": [
+        "Calculus-based 1D/2D kinematics sequence",
+        "System-boundary approach to work and energy conservation"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "ieee754_2019",
+      "author_or_institution": "IEEE Computer Society",
+      "title": "IEEE Standard for Floating-Point Arithmetic (IEEE Std 754-2019)",
+      "year_or_edition": "2019 (22 July 2019; Revision of IEEE 754-2008)",
+      "identifier": "DOI: 10.1109/IEEESTD.2019.8766229",
+      "url": "https://doi.org/10.1109/IEEESTD.2019.8766229",
+      "locators": "binary64 format (53-bit significand, eps = 2^-52), rounding modes, NaN/Inf/signed-zero exception handling",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (IEEE)",
+      "research_reported_claims": [
+        "Exact binary64 precision bounds, machine epsilon, subnormals, overflow, NaN/Inf semantics"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "trowbridge1980vel",
+      "author_or_institution": "David E. Trowbridge and Lillian C. McDermott",
+      "title": "Investigation of Student Understanding of the Concept of Velocity in One Dimension",
+      "year_or_edition": "1980 (American Journal of Physics, Vol. 48, No. 12, pp. 1020-1028)",
+      "identifier": "DOI: 10.1119/1.12298",
+      "url": "https://doi.org/10.1119/1.12298",
+      "locators": "Position-velocity confusion in one-dimensional kinematics",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (AAPT)",
+      "research_reported_claims": [
+        "Documented student misconception equating identical instantaneous position with identical velocity"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "trowbridge1981accel",
+      "author_or_institution": "David E. Trowbridge and Lillian C. McDermott",
+      "title": "Investigation of Student Understanding of the Concept of Acceleration in One Dimension",
+      "year_or_edition": "1981 (American Journal of Physics, Vol. 49, No. 3, pp. 242-253)",
+      "identifier": "DOI: 10.1119/1.12525",
+      "url": "https://doi.org/10.1119/1.12525",
+      "locators": "Velocity-acceleration confusion and conceptual difficulties with Delta v / Delta t",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (AAPT)",
+      "research_reported_claims": [
+        "Documented student confusion between velocity and acceleration and sign of deceleration"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "hestenes1992fci",
+      "author_or_institution": "David Hestenes, Malcolm Wells, and Gregg Swackhamer",
+      "title": "Force Concept Inventory",
+      "year_or_edition": "1992 (The Physics Teacher, Vol. 30, No. 3, pp. 141-158)",
+      "identifier": "DOI: 10.1119/1.2343497",
+      "url": "https://doi.org/10.1119/1.2343497",
+      "locators": "Table I-II taxonomy of pre-Newtonian impetus beliefs, active force = velocity misconception, and Third-Law errors",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (AAPT)",
+      "research_reported_claims": [
+        "Taxonomy of persistent pre-Newtonian impetus beliefs contradicting Newton's Laws across >1,500 high-school and >500 university students"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "lindsey2009energy",
+      "author_or_institution": "Beth A. Lindsey, Paula R. L. Heron, and Peter S. Shaffer",
+      "title": "Student Ability to Apply the Concepts of Work and Energy to Extended Systems",
+      "year_or_edition": "2009 (American Journal of Physics, Vol. 77, No. 11, pp. 999-1009)",
+      "identifier": "DOI: 10.1119/1.3183889",
+      "url": "https://doi.org/10.1119/1.3183889",
+      "locators": "System-boundary errors and conflation of mechanical energy conservation with total energy conservation",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "All Rights Reserved (AAPT)",
+      "research_reported_claims": [
+        "Student difficulties selecting system boundaries and tracking internal energy in extended systems"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "uu2_1981_metrologi",
+      "author_or_institution": "Republik Indonesia",
+      "title": "Undang-Undang Nomor 2 Tahun 1981 tentang Metrologi Legal (sebagaimana diubah sebagian dengan UU No. 6 Tahun 2023)",
+      "year_or_edition": "1981 (updated 2023)",
+      "identifier": "UU No. 2 Tahun 1981",
+      "url": "https://jdihn.go.id/doc/1325207/ringkasan",
+      "locators": "Pasal 1, Pasal 3-7 (pengesahan Sistem Internasional SI dan satuan dasar di Indonesia)",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "Indonesian statutory law (public legal instrument)",
+      "research_reported_claims": [
+        "Legal adoption of SI base units and decimal prefixes in Indonesia"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    },
+    {
+      "key": "radjawane2022fisikaxi",
+      "author_or_institution": "Marianna Magdalena Radjawane, Alvius Tinambunan, and Lim Suntar Jono (Pusat Perbukuan Kemendikbudristek)",
+      "title": "Fisika untuk SMA/MA Kelas XI",
+      "year_or_edition": "1st printing (2022)",
+      "identifier": "ISBN: 978-623-472-721-0",
+      "url": "https://buku.kemendikdasmen.go.id/katalog/fisika-untuk-smama-kelas-xi",
+      "locators": "Bab 1 (Vektor), Bab 2 (Kinematika), Bab 3 (Dinamika Gerak Partikel), terminologi standar Fisika Indonesia",
+      "research_reported_access_date": "2026-12-16",
+      "research_reported_license_status": "Hak Cipta Kemendikbudristek (terminology alignment reference only; zero text copied)",
+      "research_reported_claims": [
+        "Standard Indonesian physics terminology (besaran pokok, resultan vektor, GLB, GLBB, Hukum Newton)"
+      ],
+      "engineering_check": {
+        "status": "pending_independent_locator_check",
+        "checked_on": null,
+        "locators": [],
+        "scope": "Carried from Gemini research; not independently verified."
+      },
+      "reuse_basis": "Citation only; no source text or figures intentionally redistributed. Work-level rights clearance pending."
+    }
+  ]
+}

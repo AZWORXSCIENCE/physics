@@ -1,0 +1,5 @@
+# Catatan belajar: Conservation of Energy
+
+Selaras dengan versi sumber bahasa Inggris 0.1.0 (physics.mechanics.energy-conservation). Dalam sistem terisolasi, energi total selalu kekal—tidak dapat diciptakan maupun dimusnahkan, hanya berubah bentuk (satuan SI: joule, J). Pada mekanika, energi mekanik adalah jumlah energi kinetik K = \frac{1}{2}mv^2 dan energi potensial U (gravitasi mgy serta pegas \frac{1}{2}k(\Delta x)^2). Bila hanya gaya konservatif yang bekerja (W_{\text{nc}} = 0), maka K_1 + U_1 = K_2 + U_2; bila terdapat gesekan, selisih energi mekanik berubah menjadi kalor sesuai \Delta E = W_{\text{nc}}.
+
+Sebagai contoh, pegas (k = 400 N/m) yang ditekan 0,25 m menyimpan energi potensial elastis 12,5 J; saat mendorong balok 0,5 kg di atas meja kasar (\mu_k = 0{,}20), seluruh 12,5 J habis melawan gaya gesek kinetis sekitar 0,9807 N sehingga balok berhenti setelah menempuh jarak 12,75 m. Hindari penghitungan ganda saat memilih batas sistem: jika Bumi dimasukkan dalam sistem (memakai mgh), jangan lagi menghitung usaha gaya berat sebagai gaya luar, dan ingat bahwa gesekan mengurangi energi mekanik sementara energi total tetap kekal.

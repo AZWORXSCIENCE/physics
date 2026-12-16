@@ -31,8 +31,8 @@ Build a sourced, reproducible scientific education library. Read the canonical [
 Include repository, branch, exact commit, files changed, tests passed/failed/skipped, actual CI run links if available, evidence status, licensing notes, open blockers and next step. Never claim inaccessible work is complete.
 
 ## Repository-specific scope
-Physical science theory and safe virtual models. Current status: foundation. Next gate: Await explicit authorization for Mission 05.
+Physical science theory and safe virtual models. Current status: Mission 05 engineering draft. Next gate: founder review of this PR and independent scientific/rights review.
 If reserved, do not implement beyond approved scope/activation documentation. Use the current approved canonical standards.
 
 ## Governance and rights
-Follow [Governance V2.1](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0002-governance-v2.1.md) and the [multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md). Submit changes through scoped PRs with source provenance, AI-assistance disclosure, rights evidence and actual verification results. Do not grant a license to unidentified or unverified rights; retain third-party terms and exclude branding. Founder approval is required for changes in activation, governance, licensing scope, publication and releases. Mission 05 remains on hold.
+Follow [Governance V2.1](https://github.com/AZWORXSCIENCE/science/blob/main/decisions/0002-governance-v2.1.md) and the [multi-license policy](https://github.com/AZWORXSCIENCE/science/blob/main/LICENSING.md). Submit changes through scoped PRs with source provenance, AI-assistance disclosure, rights evidence and actual verification results. Do not grant a license to unidentified or unverified rights; retain third-party terms and exclude branding. Founder approval is required for changes in activation, governance, licensing scope, publication and releases. Mission 05 Physics implementation and review PR authorized by founder on 2026-12-16; no merge, licensing grant or release authorized.

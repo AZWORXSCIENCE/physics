@@ -1,0 +1,5 @@
+# Catatan belajar: Acceleration
+
+Selaras dengan versi sumber bahasa Inggris 0.1.0 (physics.mechanics.constant-acceleration). Percepatan adalah laju perubahan kecepatan terhadap waktu (a = dv/dt, satuan SI m/s²). Pada Gerak Lurus Berubah Beraturan (GLBB), nilai a konstan sehingga kecepatan berubah linear (v = v_0 + at) dan posisi berubah kuadratik (x = x_0 + v_0 t + \frac{1}{2}at^2), serta berlaku persamaan tanpa waktu v^2 = v_0^2 + 2a\Delta x.
+
+Sebagai contoh, batu yang dijatuhkan bebas dari ketinggian 45 m (g_n = 9{,}80665 m/s²) menyentuh tanah dalam waktu 3,029 s dengan kelajuan 29,71 m/s. Pada gerak parabola (v_0 = 30 m/s, sudut 30°), gerak horizontal adalah GLB (v_x \approx 25{,}98 m/s) sedangkan gerak vertikal adalah GLBB (v_{y0} = 15 m/s), menghasilkan tinggi maksimum 11,47 m dan jangkauan mendatar 79,48 m. Waspadai dua miskonsepsi utama: percepatan negatif tidak selalu berarti perlambatan (benda yang mundur makin cepat juga memiliki v < 0 dan a < 0), dan di titik puncak lemparan vertikal kecepatan memang sesaat nol, tetapi percepatannya tetap -g.

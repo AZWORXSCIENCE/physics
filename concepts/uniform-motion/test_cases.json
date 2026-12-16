@@ -1,0 +1,147 @@
+{
+  "concept_id": "physics.mechanics.uniform-motion",
+  "floating_point_notes": "Adding small displacements (0.5 m) to huge coordinates (1e16 m) loses the increment completely in binary64 (absorption); always shift coordinates to a local origin.",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-15,
+    "research_reported_rationale": "Exact linear algebraic kinematics compared in IEEE 754 float64.",
+    "rationale": "Binary64 comparisons use the stated relative/absolute tolerances; exact dimensions/statuses and expected exceptions are checked directly. Verlet uses an explicit bounded energy-drift threshold. Corrected research values were recomputed separately."
+  },
+  "cases": [
+    {
+      "name": "1d_position_normal",
+      "category": "normal",
+      "function": "uniform_position_1d",
+      "inputs": {
+        "x0": 15.0,
+        "v": 8.0,
+        "t": 12.0,
+        "t0": 0.0
+      },
+      "expected": 111.0,
+      "origin": "research"
+    },
+    {
+      "name": "rendezvous_two_trains",
+      "category": "normal",
+      "function": "rendezvous_time_1d",
+      "inputs": {
+        "x1_0": 0.0,
+        "v1": 25.0,
+        "x2_0": 1200.0,
+        "v2": -15.0
+      },
+      "expected": {
+        "status": "unique_meeting",
+        "t": 30.0,
+        "x": 750.0
+      },
+      "origin": "research"
+    },
+    {
+      "name": "boundary_parallel_never_meet",
+      "category": "boundary",
+      "function": "rendezvous_time_1d",
+      "inputs": {
+        "x1_0": 0.0,
+        "v1": 10.0,
+        "x2_0": 50.0,
+        "v2": 10.0
+      },
+      "expected": {
+        "status": "never_meet",
+        "t": null,
+        "x": null
+      },
+      "origin": "research"
+    },
+    {
+      "name": "boundary_zero_velocity_rest",
+      "category": "boundary",
+      "function": "uniform_position_1d",
+      "inputs": {
+        "x0": 42.0,
+        "v": 0.0,
+        "t": 100.0,
+        "t0": 0.0
+      },
+      "expected": 42.0,
+      "origin": "research"
+    },
+    {
+      "name": "invalid_inf_velocity",
+      "category": "invalid",
+      "function": "uniform_position_1d",
+      "inputs": {
+        "x0": 0.0,
+        "v": "Infinity",
+        "t": 1.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "research"
+    },
+    {
+      "name": "near_equal_distinct_velocity",
+      "category": "boundary",
+      "function": "rendezvous_time_1d",
+      "inputs": {
+        "x1_0": 0,
+        "v1": 1e-13,
+        "x2_0": 1e-13,
+        "v2": 0
+      },
+      "origin": "engineering_regression",
+      "expected": {
+        "status": "unique_meeting",
+        "t": 1.0,
+        "x": 1e-13
+      }
+    },
+    {
+      "name": "identical_paths",
+      "category": "boundary",
+      "function": "rendezvous_time_1d",
+      "inputs": {
+        "x1_0": 42,
+        "v1": 2,
+        "x2_0": 42,
+        "v2": 2
+      },
+      "origin": "engineering_regression",
+      "expected": {
+        "status": "always_coincident",
+        "t": 0.0,
+        "x": 42.0
+      }
+    },
+    {
+      "name": "past_meeting",
+      "category": "boundary",
+      "function": "rendezvous_time_1d",
+      "inputs": {
+        "x1_0": 0,
+        "v1": -2,
+        "x2_0": 10,
+        "v2": 0
+      },
+      "origin": "engineering_regression",
+      "expected": {
+        "status": "unique_meeting",
+        "t": -5.0,
+        "x": 10.0
+      }
+    },
+    {
+      "name": "position_overflow",
+      "category": "invalid",
+      "function": "uniform_position_1d",
+      "inputs": {
+        "x0": 0,
+        "v": 1e+308,
+        "t": 10
+      },
+      "origin": "engineering_regression",
+      "expected_exception": "ValueError"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "concept_id": "physics.mechanics.constant-acceleration",
+  "floating_point_notes": "For very large t with opposing signs in v0*t + 0.5*a*t^2, near-cancellation occurs near the return-to-origin instant.",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-13,
+    "research_reported_rationale": "Closed-form polynomial and square-root kinematics verified against 50-digit mpmath.",
+    "rationale": "Binary64 comparisons use the stated relative/absolute tolerances; exact dimensions/statuses and expected exceptions are checked directly. Verlet uses an explicit bounded energy-drift threshold. Corrected research values were recomputed separately."
+  },
+  "cases": [
+    {
+      "name": "braking_distance_normal",
+      "category": "normal",
+      "function": "stopping_distance",
+      "inputs": {
+        "v0": 20.0,
+        "a": -5.0
+      },
+      "expected": 40.0,
+      "origin": "research"
+    },
+    {
+      "name": "free_fall_45m_impact",
+      "category": "normal",
+      "function": "const_accel_state",
+      "inputs": {
+        "x0": 45.0,
+        "v0": 0.0,
+        "a": -9.80665,
+        "t": 3.029429965653828
+      },
+      "expected": [
+        0.0,
+        -29.70855937267911
+      ],
+      "research_reported": {
+        "inputs": {
+          "x0": 45.0,
+          "v0": 0.0,
+          "a": -9.80665,
+          "t": 3.029429965827298
+        },
+        "expected": [
+          0.0,
+          -29.70855937267911
+        ]
+      },
+      "origin": "research_corrected"
+    },
+    {
+      "name": "boundary_zero_accel_uniform",
+      "category": "boundary",
+      "function": "const_accel_state",
+      "inputs": {
+        "x0": 10.0,
+        "v0": 4.0,
+        "a": 0.0,
+        "t": 5.0
+      },
+      "expected": [
+        30.0,
+        4.0
+      ],
+      "origin": "research"
+    },
+    {
+      "name": "invalid_same_sign_stopping",
+      "category": "invalid",
+      "function": "stopping_distance",
+      "inputs": {
+        "v0": 10.0,
+        "a": 2.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "research"
+    },
+    {
+      "name": "invalid_zero_accel_stopping",
+      "category": "invalid",
+      "function": "stopping_distance",
+      "inputs": {
+        "v0": 10.0,
+        "a": 0.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "research"
+    },
+    {
+      "name": "signed_stopping_displacement",
+      "category": "boundary",
+      "function": "stopping_distance",
+      "inputs": {
+        "v0": -20,
+        "a": 5
+      },
+      "origin": "engineering_regression",
+      "expected": -40
+    },
+    {
+      "name": "small_scale_opposing_sign",
+      "category": "boundary",
+      "function": "stopping_distance",
+      "inputs": {
+        "v0": 1e-200,
+        "a": -1e-200
+      },
+      "origin": "engineering_regression",
+      "expected": 5e-201,
+      "override_abs_tol": 0
+    },
+    {
+      "name": "state_overflow",
+      "category": "invalid",
+      "function": "const_accel_state",
+      "inputs": {
+        "x0": 0,
+        "v0": 1e+308,
+        "a": 0,
+        "t": 10
+      },
+      "origin": "engineering_regression",
+      "expected_exception": "ValueError"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physics.mechanics.constant-acceleration",
+  "title": "Acceleration",
+  "domain": "physics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.mechanics.uniform-motion",
+    "math.calculus.derivative-intro",
+    "math.trigonometry.right-triangles"
+  ],
+  "learning_objectives": [
+    "Define average and instantaneous acceleration a = dv/dt = d^2x/dt^2 in SI units (m/s^2) and interpret velocity-time slope and area.",
+    "Derive all four 1D constant-acceleration kinematic equations (including Torricelli's time-independent relation v^2 = v_0^2 + 2 a Delta x) from calculus.",
+    "Analyze vertical free fall using standard gravity g_n = 9.80665 m/s^2 and decouple 2D ideal projectile motion into horizontal uniform and vertical accelerated components.",
+    "Diagnose sign conventions distinguishing speeding up from slowing down regardless of coordinate direction."
+  ],
+  "assumptions": [
+    "Acceleration vector a is strictly constant over the modeled time interval (jerk da/dt = 0).",
+    "Aerodynamic drag, buoyancy, Earth curvature, and Coriolis effects are neglected in ideal free-fall and projectile models.",
+    "Standard acceleration of gravity g_n = 9.80665 m/s^2 (exact 3rd CGPM 1901 convention) is used when local g is unspecified.",
+    "Non-relativistic inertial reference frame (||v|| << c)."
+  ],
+  "equations": [
+    {
+      "latex": "a = \\frac{dv}{dt} = \\frac{d^2 x}{dt^2}, \\quad v(t) = v_0 + a t, \\quad x(t) = x_0 + v_0 t + \\frac{1}{2} a t^2",
+      "symbols": [
+        {
+          "symbol": "a",
+          "meaning": "constant acceleration",
+          "unit": "m s^-2"
+        },
+        {
+          "symbol": "v_0, v(t)",
+          "meaning": "initial and instantaneous velocity",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "x_0, x(t)",
+          "meaning": "initial and instantaneous position",
+          "unit": "m"
+        },
+        {
+          "symbol": "t",
+          "meaning": "elapsed time from t_0 = 0",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "latex": "v^2 = v_0^2 + 2 a (x - x_0), \\quad \\bar{v} = \\frac{v_0 + v}{2}",
+      "symbols": [
+        {
+          "symbol": "x - x_0",
+          "meaning": "net 1D displacement Delta x",
+          "unit": "m"
+        },
+        {
+          "symbol": "\\bar{v}",
+          "meaning": "average velocity over constant-acceleration interval",
+          "unit": "m s^-1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "moebs2016univphys1",
+    "kleppner2014mech",
+    "mitocw801sc",
+    "mohr2025codata2022",
+    "trowbridge1981accel",
+    "radjawane2022fisikaxi",
+    "ieee754_2019"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Preserves V1 canonical ID physics.mechanics.constant-acceleration; time-varying acceleration (drag, variable thrust) requires general integration or numerical ODE solvers."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

@@ -1,0 +1,5 @@
+# Catatan belajar: Pendulum Oscillation
+
+Selaras dengan versi sumber bahasa Inggris 0.1.0 (physics.oscillations.simple-pendulum). Bandul sederhana terdiri atas beban titik bermassa m pada batang kaku ringan; model tali dapat kendur pada sudut besar sepanjang L dengan persamaan gerak non-linear \ddot{\theta} + (g/L)\sin\theta = 0. Dalam ruang hampa, massa m saling meniadakan sehingga bandul 100 g dan 5 kg dengan panjang sama memiliki periode persis sama. Pada simpangan kecil (\sin\theta \approx \theta dalam radian), periode didekati oleh T_0 = 2\pi\sqrt{L/g}, tetapi pada sudut besar periode eksak semakin lama: galat aproksimasi sudut kecil melampaui 0,1% di atas 7,25°, melampaui 1% di atas 22,93°, dan mencapai 6,82% pada 60°.
+
+Sebagai contoh, jika nilai g dalam model dikurangi sementara panjang tetap, periode akan bertambah. Ini ilustrasi model, bukan hasil pengukuran gravitasi suatu kota. Waspadai miskonsepsi umum: massa beban tidak mengubah periode ideal, periode tidak bebas amplitudo pada sudut besar, dan di titik terendah gaya radial batang T = mg + mv^2/L > mg karena adanya percepatan sentripetal ke atas.

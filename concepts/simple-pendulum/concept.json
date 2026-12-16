@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physics.oscillations.simple-pendulum",
+  "title": "Pendulum Oscillation",
+  "domain": "physics",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.mechanics.newtons-second-law",
+    "physics.mechanics.energy-conservation",
+    "math.trigonometry.right-triangles",
+    "math.calculus.derivative-intro"
+  ],
+  "learning_objectives": [
+    "Derive the exact nonlinear simple pendulum equation d^2theta/dt^2 + (g/L) sin(theta) = 0 via both tangential Newtonian dynamics and energy conservation.",
+    "Linearize the equation for small amplitudes to obtain simple harmonic motion with period T_0 = 2 pi sqrt(L / g) and prove its independence from bob mass.",
+    "Compute exact large-angle nonlinear periods using the complete elliptic integral of the first kind K(sin(theta_0 / 2)) via Gauss's Arithmetic-Geometric Mean (AGM) algorithm.",
+    "Quantify small-angle error thresholds and evaluate bounded Velocity Verlet energy drift. RK4 comparison is deferred."
+  ],
+  "assumptions": [
+    "Ideal point bob on a massless fixed-length rigid rod (a string can go slack above the horizontal).",
+    "Motion occurs strictly in a vertical plane about a frictionless pivot under uniform gravitational field g > 0.",
+    "Air drag, aerodynamic buoyancy, and Earth rotational Coriolis precession (Foucault effect) are neglected.",
+    "Oscillatory libration requires initial release amplitude |theta_0| < pi rad (period diverges logarithmically as |theta_0| -> pi)."
+  ],
+  "equations": [
+    {
+      "latex": "\\frac{d^2\\theta}{dt^2} + \\frac{g}{L}\\sin\\theta = 0, \\quad T_0 = 2\\pi\\sqrt{\\frac{L}{g}} \\; (|\\theta_0| \\ll 1)",
+      "symbols": [
+        {
+          "symbol": "\\theta",
+          "meaning": "angular displacement from downward vertical equilibrium",
+          "unit": "rad"
+        },
+        {
+          "symbol": "L",
+          "meaning": "pendulum length from pivot to point bob (> 0)",
+          "unit": "m"
+        },
+        {
+          "symbol": "g",
+          "meaning": "local gravitational acceleration (> 0)",
+          "unit": "m s^-2"
+        },
+        {
+          "symbol": "T_0",
+          "meaning": "small-angle harmonic period",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "latex": "T(\\theta_0) = 4\\sqrt{\\frac{L}{g}}\\,K\\!\\left(\\sin\\frac{\\theta_0}{2}\\right) = \\frac{T_0}{\\operatorname{AGM}\\!\\left(1, \\cos(\\theta_0/2)\\right)} = T_0\\left(1 + \\frac{\\theta_0^2}{16} + \\frac{11\\theta_0^4}{3072} + \\cdots\\right)",
+      "symbols": [
+        {
+          "symbol": "\\theta_0",
+          "meaning": "maximum angular release amplitude in [0, pi)",
+          "unit": "rad"
+        },
+        {
+          "symbol": "T(\\theta_0)",
+          "meaning": "exact nonlinear oscillation period",
+          "unit": "s"
+        },
+        {
+          "symbol": "K(k)",
+          "meaning": "complete elliptic integral of  the first kind (modulus k = sin(theta_0/2))",
+          "unit": "1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "huygens1986horologium",
+    "nelson1986pendulum",
+    "dlmf2026",
+    "moebs2016univphys1",
+    "kleppner2014mech",
+    "taylor2005cm",
+    "mohr2025codata2022",
+    "ieee754_2019"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Idealized point-bob undamped simple pendulum; finite bob moment of inertia (physical pendulum), viscous/quadratic air damping, and chaotic driven pendulums are deferred."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

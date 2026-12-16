@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the inspected repository revision; this is an unreleased L0 draft."
+title: "AZWORX SCIENCE — Physics MVP"
+type: software
+authors:
+  - name: "AZWORX SCIENCE"
+repository-code: "https://github.com/AZWORXSCIENCE/physics"
+abstract: "Bilingual, AI-assisted introductory physics concept packages with executable examples and scoped validation evidence."

@@ -1,0 +1,186 @@
+{
+  "concept_id": "physics.mechanics.newtons-second-law",
+  "floating_point_notes": "Static threshold comparison f_parallel <= mu_s * N includes a 1e-15 tolerance guard against trig rounding at theta = atan(mu_s).",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-14,
+    "research_reported_rationale": "Exact trigonometric/algebraic dynamics verified against 50-digit mpmath.",
+    "rationale": "Binary64 comparisons use the stated relative/absolute tolerances; exact dimensions/statuses and expected exceptions are checked directly. Verlet uses an explicit bounded energy-drift threshold. Corrected research values were recomputed separately."
+  },
+  "cases": [
+    {
+      "name": "2d_net_force_normal",
+      "category": "normal",
+      "function": "acceleration_2d",
+      "inputs": {
+        "fx": 12.0,
+        "fy": -16.0,
+        "mass": 4.0
+      },
+      "expected": [
+        3.0,
+        -4.0
+      ],
+      "origin": "research"
+    },
+    {
+      "name": "incline_sliding_30deg",
+      "category": "normal",
+      "function": "inclined_plane_dynamics",
+      "inputs": {
+        "mass": 10.0,
+        "theta_rad": 0.5235987755982988,
+        "mu_s": 0.4,
+        "mu_k": 0.3,
+        "g": 9.80665
+      },
+      "expected": {
+        "state": "sliding_down",
+        "a": 2.3554825921932006,
+        "normal": 84.92808026022665,
+        "friction": 25.478424078067995
+      },
+      "research_reported": {
+        "inputs": {
+          "mass": 10.0,
+          "theta_rad": 0.5235987755982988,
+          "mu_s": 0.4,
+          "mu_k": 0.3,
+          "g": 9.80665
+        },
+        "expected": {
+          "state": "sliding_down",
+          "a": 2.3554825921749662,
+          "normal": 84.92808023707767,
+          "friction": 25.478424071123296
+        }
+      },
+      "origin": "research_corrected"
+    },
+    {
+      "name": "atwood_3_5",
+      "category": "normal",
+      "function": "atwood_machine",
+      "inputs": {
+        "m1": 3.0,
+        "m2": 5.0,
+        "g": 9.80665
+      },
+      "expected": [
+        2.4516625,
+        36.7749375
+      ],
+      "origin": "research"
+    },
+    {
+      "name": "boundary_atwood_equilibrium",
+      "category": "boundary",
+      "function": "atwood_machine",
+      "inputs": {
+        "m1": 4.0,
+        "m2": 4.0,
+        "g": 9.80665
+      },
+      "expected": [
+        0.0,
+        39.2266
+      ],
+      "origin": "research"
+    },
+    {
+      "name": "invalid_zero_mass",
+      "category": "invalid",
+      "function": "acceleration_2d",
+      "inputs": {
+        "fx": 10.0,
+        "fy": 0.0,
+        "mass": 0.0
+      },
+      "expected_exception": "ValueError",
+      "origin": "research"
+    },
+    {
+      "name": "small_mass_slides",
+      "category": "boundary",
+      "function": "inclined_plane_dynamics",
+      "inputs": {
+        "mass": 1e-20,
+        "theta_rad": 0.5235987755982988,
+        "mu_s": 0.4,
+        "mu_k": 0.3,
+        "g": 10
+      },
+      "origin": "engineering_regression",
+      "expected": {
+        "state": "sliding_down",
+        "a": 2.401923788646684
+      }
+    },
+    {
+      "name": "zero_g_no_sliding",
+      "category": "boundary",
+      "function": "inclined_plane_dynamics",
+      "inputs": {
+        "mass": 1,
+        "theta_rad": 1.5707963267948966,
+        "mu_s": 0,
+        "mu_k": 0,
+        "g": 0
+      },
+      "origin": "engineering_regression",
+      "expected": {
+        "state": "static_equilibrium",
+        "a": 0,
+        "normal": 0,
+        "friction": 0
+      }
+    },
+    {
+      "name": "vertical_plane",
+      "category": "boundary",
+      "function": "inclined_plane_dynamics",
+      "inputs": {
+        "mass": 1,
+        "theta_rad": 1.5707963267948966,
+        "mu_s": 1,
+        "mu_k": 1,
+        "g": 10
+      },
+      "origin": "engineering_regression",
+      "expected": {
+        "state": "sliding_down",
+        "a": 10,
+        "normal": 0,
+        "friction": 0
+      }
+    },
+    {
+      "name": "kinetic_exceeds_static",
+      "category": "invalid",
+      "function": "inclined_plane_dynamics",
+      "inputs": {
+        "mass": 1,
+        "theta_rad": 0.3,
+        "mu_s": 0.2,
+        "mu_k": 0.4
+      },
+      "origin": "engineering_regression",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "large_balanced_mass",
+      "category": "boundary",
+      "function": "atwood_machine",
+      "inputs": {
+        "m1": 1e+300,
+        "m2": 1e+300,
+        "g": 1
+      },
+      "origin": "engineering_regression",
+      "expected": [
+        0,
+        1e+300
+      ]
+    }
+  ]
+}

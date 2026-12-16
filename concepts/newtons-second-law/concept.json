@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physics.mechanics.newtons-second-law",
+  "title": "Newton's Laws",
+  "domain": "physics",
+  "level": "intermediate",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.mechanics.constant-acceleration",
+    "math.geometry.vectors-2d",
+    "math.trigonometry.right-triangles"
+  ],
+  "learning_objectives": [
+    "State Newton's First, Second (momentum and constant-mass forms), and Third Laws of Motion and explain how the First Law operationally defines inertial reference frames.",
+    "Construct complete free-body diagrams isolating real physical forces (gravity, normal, tension, static/kinetic friction) and resolve vector equations sum F = m a along chosen axes.",
+    "Analyze constrained multi-body and inclined-plane systems (including static friction threshold tan(theta) <= mu_s and ideal Atwood machines).",
+    "Identify and refute pre-Newtonian impetus misconceptions and Third-Law force-cancellation errors."
+  ],
+  "assumptions": [
+    "Dynamics are evaluated strictly in an inertial reference frame (no fictitious centrifugal or Coriolis forces).",
+    "For F_net = m a, object mass m > 0 is constant; variable-mass systems require F_ext = dp/dt with careful system accounting.",
+    "Non-relativistic classical regime (||v|| << c) and macroscopic scales (action >> h).",
+    "Ideal strings are massless and inextensible; ideal pulleys are frictionless and massless; dry Coulomb friction satisfies f_s <= mu_s N and f_k = mu_k N."
+  ],
+  "equations": [
+    {
+      "latex": "\\sum \\mathbf{F} = \\frac{d\\mathbf{p}}{dt} = m\\mathbf{a} \\quad (m = \\text{const} > 0), \\quad \\mathbf{F}_{12} = -\\mathbf{F}_{21}",
+      "symbols": [
+        {
+          "symbol": "\\sum \\mathbf{F}",
+          "meaning": "net external force vector acting on the body",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\mathbf{p}",
+          "meaning": "linear momentum vector m v",
+          "unit": "kg m s^-1"
+        },
+        {
+          "symbol": "m",
+          "meaning": "inertial mass (strictly positive)",
+          "unit": "kg"
+        },
+        {
+          "symbol": "\\mathbf{a}",
+          "meaning": "acceleration vector of center of mass",
+          "unit": "m s^-2"
+        },
+        {
+          "symbol": "\\mathbf{F}_{12}",
+          "meaning": "force exerted by body 1 on body 2",
+          "unit": "N"
+        }
+      ]
+    },
+    {
+      "latex": "f_s \\le \\mu_s N, \\quad f_k = \\mu_k N, \\quad a_{\\text{Atwood}} = \\frac{m_2 - m_1}{m_1 + m_2} g",
+      "symbols": [
+        {
+          "symbol": "f_s, f_k",
+          "meaning": "static and kinetic friction magnitudes",
+          "unit": "N"
+        },
+        {
+          "symbol": "\\mu_s, \\mu_k",
+          "meaning": "dimensionless coefficients of static and kinetic friction",
+          "unit": "1"
+        },
+        {
+          "symbol": "N",
+          "meaning": "normal contact force magnitude",
+          "unit": "N"
+        },
+        {
+          "symbol": "g",
+          "meaning": "local gravitational field strength",
+          "unit": "m s^-2"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "newton1999principia",
+    "moebs2016univphys1",
+    "kleppner2014mech",
+    "taylor2005cm",
+    "mitocw801sc",
+    "hestenes1992fci",
+    "radjawane2022fisikaxi"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Preserves V1 canonical ID physics.mechanics.newtons-second-law while treating all three laws cohesively; relativistic dynamics and non-inertial fictitious forces are excluded."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}

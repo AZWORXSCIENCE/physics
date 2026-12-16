@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "id": "physics.mechanics.uniform-motion",
+  "title": "Uniform Motion",
+  "domain": "physics",
+  "level": "beginner",
+  "version": "0.1.0",
+  "language": "en",
+  "license": "NOASSERTION",
+  "prerequisites": [
+    "physics.measurement.si-units",
+    "math.functions.linear-functions",
+    "math.geometry.vectors-2d"
+  ],
+  "learning_objectives": [
+    "Define uniform rectilinear motion as motion with constant  velocity vector (zero acceleration) and distinguish displacement from path distance and velocity from speed.",
+    "Formulate and evaluate 1D and 2D position-time trajectories r(t) = r_0 + v (t - t_0) in coherent SI units.",
+    "Solve two-body rendezvous problems and 2D Galilean relative-velocity problems (e.g., river crossing) analytically.",
+    "Recognize floating-point absorption when adding small displacements to huge baseline coordinates."
+  ],
+  "assumptions": [
+    "Observed in an inertial reference frame with zero net external force (a = 0, v = constant).",
+    "Object is modeled as a point particle (rotational and internal degrees of freedom neglected).",
+    "Non-relativistic regime (||v|| << c = 299 792 458 m/s) so Galilean velocity addition holds."
+  ],
+  "equations": [
+    {
+      "latex": "x(t) = x_0 + v (t - t_0), \\quad \\mathbf{r}(t) = \\mathbf{r}_0 + \\mathbf{v} (t - t_0)",
+      "symbols": [
+        {
+          "symbol": "x(t), \\mathbf{r}(t)",
+          "meaning": "position at time t (1D scalar or 2D vector)",
+          "unit": "m"
+        },
+        {
+          "symbol": "x_0, \\mathbf{r}_0",
+          "meaning": "initial position at reference time t_0",
+          "unit": "m"
+        },
+        {
+          "symbol": "v, \\mathbf{v}",
+          "meaning": "constant velocity",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "t, t_0",
+          "meaning": "time and initial reference time",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "latex": "\\mathbf{v}_{AC} = \\mathbf{v}_{AB} + \\mathbf{v}_{BC}",
+      "symbols": [
+        {
+          "symbol": "\\mathbf{v}_{AC}",
+          "meaning": "velocity of object A relative to inertial frame C",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "\\mathbf{v}_{AB}",
+          "meaning": "velocity of A relative to frame B",
+          "unit": "m s^-1"
+        },
+        {
+          "symbol": "\\mathbf{v}_{BC}",
+          "meaning": "velocity of frame B relative to frame C",
+          "unit": "m s^-1"
+        }
+      ]
+    }
+  ],
+  "references": [
+    "moebs2016univphys1",
+    "kleppner2014mech",
+    "mitocw801sc",
+    "trowbridge1980vel",
+    "radjawane2022fisikaxi",
+    "ieee754_2019"
+  ],
+  "validation": {
+    "level": "L0",
+    "limitations": [
+      "Engineering import of owner-supplied AI research: L0 pending claim-by-claim source review and founder rights clearance.",
+      "Local computational checks are scoped to examples and test inputs; not L3 independent human reproduction or L4 expert review.",
+      "Valid strictly for constant velocity (a = 0) in non-relativistic inertial frames."
+    ]
+  },
+  "evidence": [
+    "evidence.md"
+  ]
+}
