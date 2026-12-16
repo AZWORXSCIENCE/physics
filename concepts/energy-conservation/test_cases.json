@@ -1,0 +1,136 @@
+{
+  "concept_id": "physics.mechanics.energy-conservation",
+  "floating_point_notes": "At turning points where v_f^2 == 0 analytically, rounding may produce -1e-16; clamp within [-1e-12, 0] to 0 while rejecting truly forbidden states (< -1e-12).",
+  "tolerance_policy": {
+    "rel_tol": 1e-12,
+    "abs_tol": 1e-14,
+    "research_reported_rationale": "Exact energy-conservation algebra verified against 50-digit mpmath.",
+    "rationale": "Binary64 comparisons use the stated relative/absolute tolerances; exact dimensions/statuses and expected exceptions are checked directly. Verlet uses an explicit bounded energy-drift threshold. Corrected research values were recomputed separately."
+  },
+  "cases": [
+    {
+      "name": "drop_2kg_10m_energy",
+      "category": "normal",
+      "function": "mechanical_energy",
+      "inputs": {
+        "mass": 2.0,
+        "speed": 0.0,
+        "height": 10.0,
+        "g": 9.80665
+      },
+      "expected": {
+        "K": 0.0,
+        "U_g": 196.133,
+        "U_s": 0.0,
+        "E_total": 196.133
+      },
+      "origin": "research"
+    },
+    {
+      "name": "drop_2kg_10m_speed",
+      "category": "normal",
+      "function": "final_speed_energy",
+      "inputs": {
+        "mass": 2.0,
+        "v_i": 0.0,
+        "h_i": 10.0,
+        "h_f": 0.0,
+        "w_nc": 0.0,
+        "g": 9.80665
+      },
+      "expected": 14.00474919446971,
+      "origin": "research"
+    },
+    {
+      "name": "boundary_turning_point_zero_speed",
+      "category": "boundary",
+      "function": "final_speed_energy",
+      "inputs": {
+        "mass": 1.0,
+        "v_i": 14.00474919446971,
+        "h_i": 0.0,
+        "h_f": 10.0,
+        "w_nc": 0.0,
+        "g": 9.80665
+      },
+      "expected": 0.0,
+      "origin": "research"
+    },
+    {
+      "name": "invalid_forbidden_climb",
+      "category": "invalid",
+      "function": "final_speed_energy",
+      "inputs": {
+        "mass": 1.0,
+        "v_i": 2.0,
+        "h_i": 0.0,
+        "h_f": 5.0,
+        "w_nc": 0.0,
+        "g": 9.80665
+      },
+      "expected_exception": "ValueError",
+      "origin": "research"
+    },
+    {
+      "name": "invalid_negative_spring_k",
+      "category": "invalid",
+      "function": "mechanical_energy",
+      "inputs": {
+        "mass": 1.0,
+        "speed": 0.0,
+        "height": 0.0,
+        "k_spring": -10.0,
+        "dx_spring": 0.1
+      },
+      "expected_exception": "ValueError",
+      "origin": "research"
+    },
+    {
+      "name": "negative_initial_speed",
+      "category": "invalid",
+      "function": "final_speed_energy",
+      "inputs": {
+        "mass": 1,
+        "v_i": -1,
+        "h_i": 0,
+        "h_f": 0
+      },
+      "origin": "engineering_regression",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "tiny_forbidden_energy",
+      "category": "invalid",
+      "function": "final_speed_energy",
+      "inputs": {
+        "mass": 1,
+        "v_i": 0,
+        "h_i": 0,
+        "h_f": 1e-16,
+        "g": 1
+      },
+      "origin": "engineering_regression",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "spring_and_negative_reference_height",
+      "category": "boundary",
+      "function": "mechanical_energy",
+      "inputs": {
+        "mass": 2,
+        "speed": 3,
+        "height": -1,
+        "k_spring": 4,
+        "dx_spring": 2,
+        "g": 10
+      },
+      "origin": "engineering_regression",
+      "expected": {
+        "K": 9,
+        "U_g": -20,
+        "U_s": 8,
+        "E_total": -3
+      }
+    }
+  ]
+}

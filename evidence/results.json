@@ -1,0 +1,1647 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "scope": "physics local declarative cases",
+  "results": [
+    {
+      "concept_id": "physics.mechanics.constant-acceleration",
+      "name": "braking_distance_normal",
+      "origin": "research",
+      "case": {
+        "name": "braking_distance_normal",
+        "category": "normal",
+        "function": "stopping_distance",
+        "inputs": {
+          "v0": 20.0,
+          "a": -5.0
+        },
+        "expected": 40.0,
+        "origin": "research"
+      },
+      "expected": 40.0,
+      "observed": 40.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-13,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.constant-acceleration",
+      "name": "free_fall_45m_impact",
+      "origin": "research_corrected",
+      "case": {
+        "name": "free_fall_45m_impact",
+        "category": "normal",
+        "function": "const_accel_state",
+        "inputs": {
+          "x0": 45.0,
+          "v0": 0.0,
+          "a": -9.80665,
+          "t": 3.029429965653828
+        },
+        "expected": [
+          0.0,
+          -29.70855937267911
+        ],
+        "research_reported": {
+          "inputs": {
+            "x0": 45.0,
+            "v0": 0.0,
+            "a": -9.80665,
+            "t": 3.029429965827298
+          },
+          "expected": [
+            0.0,
+            -29.70855937267911
+          ]
+        },
+        "origin": "research_corrected"
+      },
+      "expected": [
+        0.0,
+        -29.70855937267911
+      ],
+      "observed": [
+        7.105427357601002e-15,
+        -29.70855937267911
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-13,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.constant-acceleration",
+      "name": "boundary_zero_accel_uniform",
+      "origin": "research",
+      "case": {
+        "name": "boundary_zero_accel_uniform",
+        "category": "boundary",
+        "function": "const_accel_state",
+        "inputs": {
+          "x0": 10.0,
+          "v0": 4.0,
+          "a": 0.0,
+          "t": 5.0
+        },
+        "expected": [
+          30.0,
+          4.0
+        ],
+        "origin": "research"
+      },
+      "expected": [
+        30.0,
+        4.0
+      ],
+      "observed": [
+        30.0,
+        4.0
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-13,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.constant-acceleration",
+      "name": "invalid_same_sign_stopping",
+      "origin": "research",
+      "case": {
+        "name": "invalid_same_sign_stopping",
+        "category": "invalid",
+        "function": "stopping_distance",
+        "inputs": {
+          "v0": 10.0,
+          "a": 2.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Acceleration must be nonzero and opposite in sign to v0 to stop."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-13,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.constant-acceleration",
+      "name": "invalid_zero_accel_stopping",
+      "origin": "research",
+      "case": {
+        "name": "invalid_zero_accel_stopping",
+        "category": "invalid",
+        "function": "stopping_distance",
+        "inputs": {
+          "v0": 10.0,
+          "a": 0.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Acceleration must be nonzero and opposite in sign to v0 to stop."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-13,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.constant-acceleration",
+      "name": "signed_stopping_displacement",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "signed_stopping_displacement",
+        "category": "boundary",
+        "function": "stopping_distance",
+        "inputs": {
+          "v0": -20,
+          "a": 5
+        },
+        "origin": "engineering_regression",
+        "expected": -40
+      },
+      "expected": -40,
+      "observed": -40.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-13,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.constant-acceleration",
+      "name": "small_scale_opposing_sign",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "small_scale_opposing_sign",
+        "category": "boundary",
+        "function": "stopping_distance",
+        "inputs": {
+          "v0": 1e-200,
+          "a": -1e-200
+        },
+        "origin": "engineering_regression",
+        "expected": 5e-201,
+        "override_abs_tol": 0
+      },
+      "expected": 5e-201,
+      "observed": 5e-201,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.constant-acceleration",
+      "name": "state_overflow",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "state_overflow",
+        "category": "invalid",
+        "function": "const_accel_state",
+        "inputs": {
+          "x0": 0,
+          "v0": 1e+308,
+          "a": 0,
+          "t": 10
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Result is outside the finite binary64 range."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-13,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.energy-conservation",
+      "name": "drop_2kg_10m_energy",
+      "origin": "research",
+      "case": {
+        "name": "drop_2kg_10m_energy",
+        "category": "normal",
+        "function": "mechanical_energy",
+        "inputs": {
+          "mass": 2.0,
+          "speed": 0.0,
+          "height": 10.0,
+          "g": 9.80665
+        },
+        "expected": {
+          "K": 0.0,
+          "U_g": 196.133,
+          "U_s": 0.0,
+          "E_total": 196.133
+        },
+        "origin": "research"
+      },
+      "expected": {
+        "K": 0.0,
+        "U_g": 196.133,
+        "U_s": 0.0,
+        "E_total": 196.133
+      },
+      "observed": {
+        "K": 0.0,
+        "U_g": 196.13299999999998,
+        "U_s": 0.0,
+        "E_total": 196.13299999999998
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.energy-conservation",
+      "name": "drop_2kg_10m_speed",
+      "origin": "research",
+      "case": {
+        "name": "drop_2kg_10m_speed",
+        "category": "normal",
+        "function": "final_speed_energy",
+        "inputs": {
+          "mass": 2.0,
+          "v_i": 0.0,
+          "h_i": 10.0,
+          "h_f": 0.0,
+          "w_nc": 0.0,
+          "g": 9.80665
+        },
+        "expected": 14.00474919446971,
+        "origin": "research"
+      },
+      "expected": 14.00474919446971,
+      "observed": 14.00474919446971,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.energy-conservation",
+      "name": "boundary_turning_point_zero_speed",
+      "origin": "research",
+      "case": {
+        "name": "boundary_turning_point_zero_speed",
+        "category": "boundary",
+        "function": "final_speed_energy",
+        "inputs": {
+          "mass": 1.0,
+          "v_i": 14.00474919446971,
+          "h_i": 0.0,
+          "h_f": 10.0,
+          "w_nc": 0.0,
+          "g": 9.80665
+        },
+        "expected": 0.0,
+        "origin": "research"
+      },
+      "expected": 0.0,
+      "observed": 0.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.energy-conservation",
+      "name": "invalid_forbidden_climb",
+      "origin": "research",
+      "case": {
+        "name": "invalid_forbidden_climb",
+        "category": "invalid",
+        "function": "final_speed_energy",
+        "inputs": {
+          "mass": 1.0,
+          "v_i": 2.0,
+          "h_i": 0.0,
+          "h_f": 5.0,
+          "w_nc": 0.0,
+          "g": 9.80665
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Classically forbidden state: insufficient energy (K_f < 0)."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.energy-conservation",
+      "name": "invalid_negative_spring_k",
+      "origin": "research",
+      "case": {
+        "name": "invalid_negative_spring_k",
+        "category": "invalid",
+        "function": "mechanical_energy",
+        "inputs": {
+          "mass": 1.0,
+          "speed": 0.0,
+          "height": 0.0,
+          "k_spring": -10.0,
+          "dx_spring": 0.1
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require m > 0, speed >= 0, k_spring >= 0, and g >= 0."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.energy-conservation",
+      "name": "negative_initial_speed",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "negative_initial_speed",
+        "category": "invalid",
+        "function": "final_speed_energy",
+        "inputs": {
+          "mass": 1,
+          "v_i": -1,
+          "h_i": 0,
+          "h_f": 0
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require finite inputs with m > 0 and g >= 0."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.energy-conservation",
+      "name": "tiny_forbidden_energy",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "tiny_forbidden_energy",
+        "category": "invalid",
+        "function": "final_speed_energy",
+        "inputs": {
+          "mass": 1,
+          "v_i": 0,
+          "h_i": 0,
+          "h_f": 1e-16,
+          "g": 1
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Classically forbidden state: insufficient energy (K_f < 0)."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.energy-conservation",
+      "name": "spring_and_negative_reference_height",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "spring_and_negative_reference_height",
+        "category": "boundary",
+        "function": "mechanical_energy",
+        "inputs": {
+          "mass": 2,
+          "speed": 3,
+          "height": -1,
+          "k_spring": 4,
+          "dx_spring": 2,
+          "g": 10
+        },
+        "origin": "engineering_regression",
+        "expected": {
+          "K": 9,
+          "U_g": -20,
+          "U_s": 8,
+          "E_total": -3
+        }
+      },
+      "expected": {
+        "K": 9,
+        "U_g": -20,
+        "U_s": 8,
+        "E_total": -3
+      },
+      "observed": {
+        "K": 9.0,
+        "U_g": -20,
+        "U_s": 8.0,
+        "E_total": -3.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "2d_net_force_normal",
+      "origin": "research",
+      "case": {
+        "name": "2d_net_force_normal",
+        "category": "normal",
+        "function": "acceleration_2d",
+        "inputs": {
+          "fx": 12.0,
+          "fy": -16.0,
+          "mass": 4.0
+        },
+        "expected": [
+          3.0,
+          -4.0
+        ],
+        "origin": "research"
+      },
+      "expected": [
+        3.0,
+        -4.0
+      ],
+      "observed": [
+        3.0,
+        -4.0
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "incline_sliding_30deg",
+      "origin": "research_corrected",
+      "case": {
+        "name": "incline_sliding_30deg",
+        "category": "normal",
+        "function": "inclined_plane_dynamics",
+        "inputs": {
+          "mass": 10.0,
+          "theta_rad": 0.5235987755982988,
+          "mu_s": 0.4,
+          "mu_k": 0.3,
+          "g": 9.80665
+        },
+        "expected": {
+          "state": "sliding_down",
+          "a": 2.3554825921932006,
+          "normal": 84.92808026022665,
+          "friction": 25.478424078067995
+        },
+        "research_reported": {
+          "inputs": {
+            "mass": 10.0,
+            "theta_rad": 0.5235987755982988,
+            "mu_s": 0.4,
+            "mu_k": 0.3,
+            "g": 9.80665
+          },
+          "expected": {
+            "state": "sliding_down",
+            "a": 2.3554825921749662,
+            "normal": 84.92808023707767,
+            "friction": 25.478424071123296
+          }
+        },
+        "origin": "research_corrected"
+      },
+      "expected": {
+        "state": "sliding_down",
+        "a": 2.3554825921932006,
+        "normal": 84.92808026022665,
+        "friction": 25.478424078067995
+      },
+      "observed": {
+        "state": "sliding_down",
+        "a": 2.3554825921931997,
+        "normal": 84.92808026022665,
+        "friction": 25.478424078067995
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "atwood_3_5",
+      "origin": "research",
+      "case": {
+        "name": "atwood_3_5",
+        "category": "normal",
+        "function": "atwood_machine",
+        "inputs": {
+          "m1": 3.0,
+          "m2": 5.0,
+          "g": 9.80665
+        },
+        "expected": [
+          2.4516625,
+          36.7749375
+        ],
+        "origin": "research"
+      },
+      "expected": [
+        2.4516625,
+        36.7749375
+      ],
+      "observed": [
+        2.4516625,
+        36.7749375
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "boundary_atwood_equilibrium",
+      "origin": "research",
+      "case": {
+        "name": "boundary_atwood_equilibrium",
+        "category": "boundary",
+        "function": "atwood_machine",
+        "inputs": {
+          "m1": 4.0,
+          "m2": 4.0,
+          "g": 9.80665
+        },
+        "expected": [
+          0.0,
+          39.2266
+        ],
+        "origin": "research"
+      },
+      "expected": [
+        0.0,
+        39.2266
+      ],
+      "observed": [
+        0.0,
+        39.2266
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "invalid_zero_mass",
+      "origin": "research",
+      "case": {
+        "name": "invalid_zero_mass",
+        "category": "invalid",
+        "function": "acceleration_2d",
+        "inputs": {
+          "fx": 10.0,
+          "fy": 0.0,
+          "mass": 0.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Inertial mass must be strictly positive (m > 0)."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "small_mass_slides",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "small_mass_slides",
+        "category": "boundary",
+        "function": "inclined_plane_dynamics",
+        "inputs": {
+          "mass": 1e-20,
+          "theta_rad": 0.5235987755982988,
+          "mu_s": 0.4,
+          "mu_k": 0.3,
+          "g": 10
+        },
+        "origin": "engineering_regression",
+        "expected": {
+          "state": "sliding_down",
+          "a": 2.401923788646684
+        }
+      },
+      "expected": {
+        "state": "sliding_down",
+        "a": 2.401923788646684
+      },
+      "observed": {
+        "state": "sliding_down",
+        "a": 2.401923788646683,
+        "normal": 8.660254037844387e-20,
+        "friction": 2.5980762113533162e-20
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "zero_g_no_sliding",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "zero_g_no_sliding",
+        "category": "boundary",
+        "function": "inclined_plane_dynamics",
+        "inputs": {
+          "mass": 1,
+          "theta_rad": 1.5707963267948966,
+          "mu_s": 0,
+          "mu_k": 0,
+          "g": 0
+        },
+        "origin": "engineering_regression",
+        "expected": {
+          "state": "static_equilibrium",
+          "a": 0,
+          "normal": 0,
+          "friction": 0
+        }
+      },
+      "expected": {
+        "state": "static_equilibrium",
+        "a": 0,
+        "normal": 0,
+        "friction": 0
+      },
+      "observed": {
+        "state": "static_equilibrium",
+        "a": 0.0,
+        "normal": 0.0,
+        "friction": 0.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "vertical_plane",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "vertical_plane",
+        "category": "boundary",
+        "function": "inclined_plane_dynamics",
+        "inputs": {
+          "mass": 1,
+          "theta_rad": 1.5707963267948966,
+          "mu_s": 1,
+          "mu_k": 1,
+          "g": 10
+        },
+        "origin": "engineering_regression",
+        "expected": {
+          "state": "sliding_down",
+          "a": 10,
+          "normal": 0,
+          "friction": 0
+        }
+      },
+      "expected": {
+        "state": "sliding_down",
+        "a": 10,
+        "normal": 0,
+        "friction": 0
+      },
+      "observed": {
+        "state": "sliding_down",
+        "a": 10.0,
+        "normal": 0.0,
+        "friction": 0.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "kinetic_exceeds_static",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "kinetic_exceeds_static",
+        "category": "invalid",
+        "function": "inclined_plane_dynamics",
+        "inputs": {
+          "mass": 1,
+          "theta_rad": 0.3,
+          "mu_s": 0.2,
+          "mu_k": 0.4
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require m > 0, g >= 0, mu_s >= 0, 0 <= mu_k <= mu_s, and 0 <= theta <= pi/2."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.newtons-second-law",
+      "name": "large_balanced_mass",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "large_balanced_mass",
+        "category": "boundary",
+        "function": "atwood_machine",
+        "inputs": {
+          "m1": 1e+300,
+          "m2": 1e+300,
+          "g": 1
+        },
+        "origin": "engineering_regression",
+        "expected": [
+          0,
+          1e+300
+        ]
+      },
+      "expected": [
+        0,
+        1e+300
+      ],
+      "observed": [
+        0.0,
+        1e+300
+      ],
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-14,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "prefix_km_to_m",
+      "origin": "research",
+      "case": {
+        "name": "prefix_km_to_m",
+        "category": "normal",
+        "function": "convert_si_prefix",
+        "inputs": {
+          "value": 2.5,
+          "from_prefix": "k",
+          "to_prefix": ""
+        },
+        "expected": 2500.0,
+        "origin": "research"
+      },
+      "expected": 2500.0,
+      "observed": 2500.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "prefix_2022_quetta_to_ronna",
+      "origin": "research",
+      "case": {
+        "name": "prefix_2022_quetta_to_ronna",
+        "category": "boundary",
+        "function": "convert_si_prefix",
+        "inputs": {
+          "value": 1.0,
+          "from_prefix": "Q",
+          "to_prefix": "R"
+        },
+        "expected": 1000.0,
+        "origin": "research"
+      },
+      "expected": 1000.0,
+      "observed": 1000.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "prefix_2022_ronto_to_quecto",
+      "origin": "research",
+      "case": {
+        "name": "prefix_2022_ronto_to_quecto",
+        "category": "boundary",
+        "function": "convert_si_prefix",
+        "inputs": {
+          "value": 1.0,
+          "from_prefix": "r",
+          "to_prefix": "q"
+        },
+        "expected": 1000.0,
+        "origin": "research"
+      },
+      "expected": 1000.0,
+      "observed": 1000.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "dim_force_equals_mass_times_accel",
+      "origin": "research",
+      "case": {
+        "name": "dim_force_equals_mass_times_accel",
+        "category": "normal",
+        "check": "dim(kg) * dim(m/s^2) == dim(N)",
+        "expected": [
+          1,
+          1,
+          -2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "origin": "research"
+      },
+      "observed": [
+        1,
+        1,
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "invalid_unknown_prefix",
+      "origin": "research",
+      "case": {
+        "name": "invalid_unknown_prefix",
+        "category": "invalid",
+        "function": "convert_si_prefix",
+        "inputs": {
+          "value": 1.0,
+          "from_prefix": "X",
+          "to_prefix": "k"
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Unknown SI prefix symbol."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "official_micro_symbol",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "official_micro_symbol",
+        "category": "boundary",
+        "function": "convert_si_prefix",
+        "inputs": {
+          "value": 3,
+          "from_prefix": "µ",
+          "to_prefix": ""
+        },
+        "origin": "engineering_regression",
+        "expected": 3e-06
+      },
+      "expected": 3e-06,
+      "observed": 3e-06,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "ascii_micro_alias",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "ascii_micro_alias",
+        "category": "boundary",
+        "function": "convert_si_prefix",
+        "inputs": {
+          "value": 3,
+          "from_prefix": "u",
+          "to_prefix": ""
+        },
+        "origin": "engineering_regression",
+        "expected": 3e-06
+      },
+      "expected": 3e-06,
+      "observed": 3e-06,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "malformed_dimension_vector",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "malformed_dimension_vector",
+        "category": "invalid",
+        "function": "dim_mul",
+        "inputs": {
+          "d1": [
+            1,
+            0
+          ],
+          "d2": [
+            0,
+            1
+          ]
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Dimension must have exactly seven integer exponents."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "noninteger_dimension",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "noninteger_dimension",
+        "category": "invalid",
+        "function": "dim_pow",
+        "inputs": {
+          "d": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0.5
+          ],
+          "power": 2
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Dimension must have exactly seven integer exponents."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.measurement.si-units",
+      "name": "prefix_overflow",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "prefix_overflow",
+        "category": "invalid",
+        "function": "convert_si_prefix",
+        "inputs": {
+          "value": 1e+308,
+          "from_prefix": "Q",
+          "to_prefix": "q"
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Result is outside the finite binary64 range."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "small_angle_1m",
+      "origin": "research",
+      "case": {
+        "name": "small_angle_1m",
+        "category": "normal",
+        "function": "pendulum_period_small_angle",
+        "inputs": {
+          "length_m": 1.0,
+          "g": 9.80665
+        },
+        "expected": 2.0064092925890407,
+        "origin": "research"
+      },
+      "expected": 2.0064092925890407,
+      "observed": 2.0064092925890407,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "exact_agm_60deg",
+      "origin": "research",
+      "case": {
+        "name": "exact_agm_60deg",
+        "category": "normal",
+        "function": "pendulum_period_exact_agm",
+        "inputs": {
+          "length_m": 1.0,
+          "theta0_rad": 1.0471975511965976,
+          "g": 9.80665
+        },
+        "expected": 2.153242351783843,
+        "origin": "research"
+      },
+      "expected": 2.153242351783843,
+      "observed": 2.153242351783843,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "exact_agm_175deg_extreme",
+      "origin": "research",
+      "case": {
+        "name": "exact_agm_175deg_extreme",
+        "category": "boundary",
+        "function": "pendulum_period_exact_agm",
+        "inputs": {
+          "length_m": 1.0,
+          "theta0_rad": 3.0543261909900767,
+          "g": 9.80665
+        },
+        "expected": 5.773770812119272,
+        "origin": "research"
+      },
+      "expected": 5.773770812119272,
+      "observed": 5.773770812119086,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "boundary_zero_amplitude",
+      "origin": "research",
+      "case": {
+        "name": "boundary_zero_amplitude",
+        "category": "boundary",
+        "function": "pendulum_period_exact_agm",
+        "inputs": {
+          "length_m": 1.0,
+          "theta0_rad": 0.0,
+          "g": 9.80665
+        },
+        "expected": 2.0064092925890407,
+        "origin": "research"
+      },
+      "expected": 2.0064092925890407,
+      "observed": 2.0064092925890407,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "verlet_energy_bound_60deg_10periods",
+      "origin": "research",
+      "case": {
+        "name": "verlet_energy_bound_60deg_10periods",
+        "category": "normal",
+        "function": "simulate_verlet_energy_drift",
+        "inputs": {
+          "length_m": 1.0,
+          "theta0_rad": 1.0471975511965976,
+          "dt": 0.001,
+          "n_steps": 21532,
+          "g": 9.80665
+        },
+        "expected_max_rel_dE_below": 1e-05,
+        "origin": "research"
+      },
+      "expected": null,
+      "observed": {
+        "max_rel_dE": 2.247357385076754e-06,
+        "final_rel_dE": 1.5597523272958828e-12
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "invalid_inverted_pi",
+      "origin": "research",
+      "case": {
+        "name": "invalid_inverted_pi",
+        "category": "invalid",
+        "function": "pendulum_period_exact_agm",
+        "inputs": {
+          "length_m": 1.0,
+          "theta0_rad": 3.141592653589793
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Amplitude must satisfy |theta0| < pi rad (period diverges at pi)."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "invalid_nonpositive_length",
+      "origin": "research",
+      "case": {
+        "name": "invalid_nonpositive_length",
+        "category": "invalid",
+        "function": "pendulum_period_small_angle",
+        "inputs": {
+          "length_m": 0.0,
+          "g": 9.80665
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require finite L > 0 and g > 0."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "negative_angle_symmetry",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "negative_angle_symmetry",
+        "category": "boundary",
+        "function": "pendulum_period_exact_agm",
+        "inputs": {
+          "length_m": 1,
+          "theta0_rad": -1.0471975511965976
+        },
+        "origin": "engineering_regression",
+        "expected": 2.153242351783843
+      },
+      "expected": 2.153242351783843,
+      "observed": 2.153242351783843,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "tiny_angle_energy",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "tiny_angle_energy",
+        "category": "boundary",
+        "function": "simulate_verlet_energy_drift",
+        "inputs": {
+          "length_m": 1,
+          "theta0_rad": 1e-10,
+          "dt": 0.001,
+          "n_steps": 1000
+        },
+        "origin": "engineering_regression",
+        "expected_max_rel_dE_below": 1e-05
+      },
+      "expected": null,
+      "observed": {
+        "max_rel_dE": 2.45165869236425e-06,
+        "final_rel_dE": 2.4683620946928244e-10
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "fractional_steps",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "fractional_steps",
+        "category": "invalid",
+        "function": "simulate_verlet_energy_drift",
+        "inputs": {
+          "length_m": 1,
+          "theta0_rad": 0.1,
+          "n_steps": 1.5
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require L > 0, g > 0, dt > 0, and 1 <= n_steps <= 100000."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "oversized_dimensionless_step",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "oversized_dimensionless_step",
+        "category": "invalid",
+        "function": "simulate_verlet_energy_drift",
+        "inputs": {
+          "length_m": 1,
+          "theta0_rad": 0.1,
+          "dt": 1,
+          "n_steps": 10
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require dimensionless step dt*sqrt(g/L) <= 0.1."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.oscillations.simple-pendulum",
+      "name": "invalid_agm_tolerance",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "invalid_agm_tolerance",
+        "category": "invalid",
+        "function": "pendulum_period_exact_agm",
+        "inputs": {
+          "length_m": 1,
+          "theta0_rad": 0.1,
+          "tol": 0.5
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Require L > 0, g > 0, and 0 < tol <= 1e-12."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "1d_position_normal",
+      "origin": "research",
+      "case": {
+        "name": "1d_position_normal",
+        "category": "normal",
+        "function": "uniform_position_1d",
+        "inputs": {
+          "x0": 15.0,
+          "v": 8.0,
+          "t": 12.0,
+          "t0": 0.0
+        },
+        "expected": 111.0,
+        "origin": "research"
+      },
+      "expected": 111.0,
+      "observed": 111.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "rendezvous_two_trains",
+      "origin": "research",
+      "case": {
+        "name": "rendezvous_two_trains",
+        "category": "normal",
+        "function": "rendezvous_time_1d",
+        "inputs": {
+          "x1_0": 0.0,
+          "v1": 25.0,
+          "x2_0": 1200.0,
+          "v2": -15.0
+        },
+        "expected": {
+          "status": "unique_meeting",
+          "t": 30.0,
+          "x": 750.0
+        },
+        "origin": "research"
+      },
+      "expected": {
+        "status": "unique_meeting",
+        "t": 30.0,
+        "x": 750.0
+      },
+      "observed": {
+        "status": "unique_meeting",
+        "t": 30.0,
+        "x": 750.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "boundary_parallel_never_meet",
+      "origin": "research",
+      "case": {
+        "name": "boundary_parallel_never_meet",
+        "category": "boundary",
+        "function": "rendezvous_time_1d",
+        "inputs": {
+          "x1_0": 0.0,
+          "v1": 10.0,
+          "x2_0": 50.0,
+          "v2": 10.0
+        },
+        "expected": {
+          "status": "never_meet",
+          "t": null,
+          "x": null
+        },
+        "origin": "research"
+      },
+      "expected": {
+        "status": "never_meet",
+        "t": null,
+        "x": null
+      },
+      "observed": {
+        "status": "never_meet",
+        "t": null,
+        "x": null
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "boundary_zero_velocity_rest",
+      "origin": "research",
+      "case": {
+        "name": "boundary_zero_velocity_rest",
+        "category": "boundary",
+        "function": "uniform_position_1d",
+        "inputs": {
+          "x0": 42.0,
+          "v": 0.0,
+          "t": 100.0,
+          "t0": 0.0
+        },
+        "expected": 42.0,
+        "origin": "research"
+      },
+      "expected": 42.0,
+      "observed": 42.0,
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "invalid_inf_velocity",
+      "origin": "research",
+      "case": {
+        "name": "invalid_inf_velocity",
+        "category": "invalid",
+        "function": "uniform_position_1d",
+        "inputs": {
+          "x0": 0.0,
+          "v": "Infinity",
+          "t": 1.0
+        },
+        "expected_exception": "ValueError",
+        "origin": "research"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "All kinematic inputs must be finite real numbers."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "near_equal_distinct_velocity",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "near_equal_distinct_velocity",
+        "category": "boundary",
+        "function": "rendezvous_time_1d",
+        "inputs": {
+          "x1_0": 0,
+          "v1": 1e-13,
+          "x2_0": 1e-13,
+          "v2": 0
+        },
+        "origin": "engineering_regression",
+        "expected": {
+          "status": "unique_meeting",
+          "t": 1.0,
+          "x": 1e-13
+        }
+      },
+      "expected": {
+        "status": "unique_meeting",
+        "t": 1.0,
+        "x": 1e-13
+      },
+      "observed": {
+        "status": "unique_meeting",
+        "t": 1.0,
+        "x": 1e-13
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "identical_paths",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "identical_paths",
+        "category": "boundary",
+        "function": "rendezvous_time_1d",
+        "inputs": {
+          "x1_0": 42,
+          "v1": 2,
+          "x2_0": 42,
+          "v2": 2
+        },
+        "origin": "engineering_regression",
+        "expected": {
+          "status": "always_coincident",
+          "t": 0.0,
+          "x": 42.0
+        }
+      },
+      "expected": {
+        "status": "always_coincident",
+        "t": 0.0,
+        "x": 42.0
+      },
+      "observed": {
+        "status": "always_coincident",
+        "t": 0.0,
+        "x": 42
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "past_meeting",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "past_meeting",
+        "category": "boundary",
+        "function": "rendezvous_time_1d",
+        "inputs": {
+          "x1_0": 0,
+          "v1": -2,
+          "x2_0": 10,
+          "v2": 0
+        },
+        "origin": "engineering_regression",
+        "expected": {
+          "status": "unique_meeting",
+          "t": -5.0,
+          "x": 10.0
+        }
+      },
+      "expected": {
+        "status": "unique_meeting",
+        "t": -5.0,
+        "x": 10.0
+      },
+      "observed": {
+        "status": "unique_meeting",
+        "t": -5.0,
+        "x": 10.0
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    },
+    {
+      "concept_id": "physics.mechanics.uniform-motion",
+      "name": "position_overflow",
+      "origin": "engineering_regression",
+      "case": {
+        "name": "position_overflow",
+        "category": "invalid",
+        "function": "uniform_position_1d",
+        "inputs": {
+          "x0": 0,
+          "v": 1e+308,
+          "t": 10
+        },
+        "origin": "engineering_regression",
+        "expected_exception": "ValueError"
+      },
+      "expected": {
+        "exception": "ValueError"
+      },
+      "observed": {
+        "exception": "ValueError",
+        "message": "Result is outside the finite binary64 range."
+      },
+      "relative_tolerance": 1e-12,
+      "absolute_tolerance": 1e-15,
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Derivations: Conservation of Energy
+
+Proof of the Work–Energy Theorem (1D/3D) and Mechanical Energy Conservation: Along any smooth trajectory \mathbf{r}(t) of a constant-mass particle obeying \mathbf{F}_{\text{net}} = m\frac{d\mathbf{v}}{dt}: W_{\text{net}} = \int_{A}^{B} \mathbf{F}_{\text{net}}\cdot d\mathbf{r} = \int_{t_A}^{t_B} m\frac{d\mathbf{v}}{dt}\cdot\mathbf{v}\,dt = \int_{t_A}^{t_B} \frac{d}{dt}\!\left(\frac{1}{2}m\,\mathbf{v}\cdot\mathbf{v}\right)dt = \frac{1}{2}mv_B^2 - \frac{1}{2}mv_A^2 = \Delta K. Splitting \mathbf{F}_{\text{net}} = \mathbf{F}_{\text{cons}} + \mathbf{F}_{\text{nc}} gives W_{\text{net}} = -\Delta U + W_{\text{nc}} = \Delta K, hence \Delta(K + U) = W_{\text{nc}}. When W_{\text{nc}} = 0, E = K + U is strictly conserved. \square

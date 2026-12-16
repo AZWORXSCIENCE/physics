@@ -1,0 +1,156 @@
+{
+  "concept_id": "physics.oscillations.simple-pendulum",
+  "floating_point_notes": "AGM converges quadratically to float64 machine precision (~4.44e-16 vs 50-digit mpmath) for all |theta0| <= 175 deg; period diverges logarithmically as |theta0| -> pi.",
+  "tolerance_policy": {
+    "analytic_agm_rel_tol": 1e-12,
+    "verlet_energy_rel_tol": 1e-05,
+    "research_reported_rationale": "AGM agrees with 50-digit mpmath ellipk to ~4.4e-16; O(dt^2) symplectic Velocity Verlet at dt=1e-3 s preserves energy within 2.3e-6 over 10 periods.",
+    "rationale": "Binary64 comparisons use the stated relative/absolute tolerances; exact dimensions/statuses and expected exceptions are checked directly. Verlet uses an explicit bounded energy-drift threshold. Corrected research values were recomputed separately."
+  },
+  "cases": [
+    {
+      "name": "small_angle_1m",
+      "category": "normal",
+      "function": "pendulum_period_small_angle",
+      "inputs": {
+        "length_m": 1.0,
+        "g": 9.80665
+      },
+      "expected": 2.0064092925890407,
+      "origin": "research"
+    },
+    {
+      "name": "exact_agm_60deg",
+      "category": "normal",
+      "function": "pendulum_period_exact_agm",
+      "inputs": {
+        "length_m": 1.0,
+        "theta0_rad": 1.0471975511965976,
+        "g": 9.80665
+      },
+      "expected": 2.153242351783843,
+      "origin": "research"
+    },
+    {
+      "name": "exact_agm_175deg_extreme",
+      "category": "boundary",
+      "function": "pendulum_period_exact_agm",
+      "inputs": {
+        "length_m": 1.0,
+        "theta0_rad": 3.0543261909900767,
+        "g": 9.80665
+      },
+      "expected": 5.773770812119272,
+      "origin": "research"
+    },
+    {
+      "name": "boundary_zero_amplitude",
+      "category": "boundary",
+      "function": "pendulum_period_exact_agm",
+      "inputs": {
+        "length_m": 1.0,
+        "theta0_rad": 0.0,
+        "g": 9.80665
+      },
+      "expected": 2.0064092925890407,
+      "origin": "research"
+    },
+    {
+      "name": "verlet_energy_bound_60deg_10periods",
+      "category": "normal",
+      "function": "simulate_verlet_energy_drift",
+      "inputs": {
+        "length_m": 1.0,
+        "theta0_rad": 1.0471975511965976,
+        "dt": 0.001,
+        "n_steps": 21532,
+        "g": 9.80665
+      },
+      "expected_max_rel_dE_below": 1e-05,
+      "origin": "research"
+    },
+    {
+      "name": "invalid_inverted_pi",
+      "category": "invalid",
+      "function": "pendulum_period_exact_agm",
+      "inputs": {
+        "length_m": 1.0,
+        "theta0_rad": 3.141592653589793
+      },
+      "expected_exception": "ValueError",
+      "origin": "research"
+    },
+    {
+      "name": "invalid_nonpositive_length",
+      "category": "invalid",
+      "function": "pendulum_period_small_angle",
+      "inputs": {
+        "length_m": 0.0,
+        "g": 9.80665
+      },
+      "expected_exception": "ValueError",
+      "origin": "research"
+    },
+    {
+      "name": "negative_angle_symmetry",
+      "category": "boundary",
+      "function": "pendulum_period_exact_agm",
+      "inputs": {
+        "length_m": 1,
+        "theta0_rad": -1.0471975511965976
+      },
+      "origin": "engineering_regression",
+      "expected": 2.153242351783843
+    },
+    {
+      "name": "tiny_angle_energy",
+      "category": "boundary",
+      "function": "simulate_verlet_energy_drift",
+      "inputs": {
+        "length_m": 1,
+        "theta0_rad": 1e-10,
+        "dt": 0.001,
+        "n_steps": 1000
+      },
+      "origin": "engineering_regression",
+      "expected_max_rel_dE_below": 1e-05
+    },
+    {
+      "name": "fractional_steps",
+      "category": "invalid",
+      "function": "simulate_verlet_energy_drift",
+      "inputs": {
+        "length_m": 1,
+        "theta0_rad": 0.1,
+        "n_steps": 1.5
+      },
+      "origin": "engineering_regression",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "oversized_dimensionless_step",
+      "category": "invalid",
+      "function": "simulate_verlet_energy_drift",
+      "inputs": {
+        "length_m": 1,
+        "theta0_rad": 0.1,
+        "dt": 1,
+        "n_steps": 10
+      },
+      "origin": "engineering_regression",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "invalid_agm_tolerance",
+      "category": "invalid",
+      "function": "pendulum_period_exact_agm",
+      "inputs": {
+        "length_m": 1,
+        "theta0_rad": 0.1,
+        "tol": 0.5
+      },
+      "origin": "engineering_regression",
+      "expected_exception": "ValueError"
+    }
+  ]
+}
